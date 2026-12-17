@@ -121,7 +121,7 @@ export function getFirstFeaturedStoryTitleFromXml(xmlText: string): string {
     };
 
     findItems(result);
-    return (foundItems[0]?.title ?? '').toString().trim();
+    return decodeBasicEntities((foundItems[0]?.title ?? '').toString().trim());
   } catch {
     return '';
   }
